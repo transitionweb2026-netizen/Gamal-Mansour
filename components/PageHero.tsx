@@ -39,7 +39,9 @@ export function PageHero({ lang, sectionId, eyebrow, title, lead, crumbs, image,
               <span aria-hidden="true" className="h-px w-8 bg-current" />
               {eyebrow}
             </p>
-            <h1 id="page-title" className="mt-4 animate-rise text-[clamp(2.2rem,5vw,3.9rem)] font-bold text-plum-800 [animation-delay:160ms]">
+            {/* No entrance animation on the LCP element itself — it must paint on first render,
+                not fade in from opacity:0 (which delays how LCP is measured). */}
+            <h1 id="page-title" className="mt-4 text-[clamp(2.2rem,5vw,3.9rem)] font-bold text-plum-800">
               {title}
             </h1>
             {lead ? <p className="mt-5 max-w-xl animate-rise text-[1.12rem] text-ink-700 [animation-delay:240ms]">{lead}</p> : null}
@@ -96,7 +98,9 @@ export function PageHero({ lang, sectionId, eyebrow, title, lead, crumbs, image,
           <span aria-hidden="true" className="h-px w-8 bg-current" />
           {eyebrow}
         </p>
-        <h1 id="page-title" className="mt-4 max-w-3xl animate-rise text-[clamp(2.3rem,5.4vw,4.2rem)] font-bold [animation-delay:160ms]">
+        {/* No entrance animation on the LCP element itself — it must paint on first render, not
+            fade in from opacity:0 (which delays how LCP is measured). */}
+        <h1 id="page-title" className="mt-4 max-w-3xl text-[clamp(2.3rem,5.4vw,4.2rem)] font-bold">
           {title}
         </h1>
         {lead ? <p className="mt-5 max-w-2xl animate-rise text-[1.12rem] text-white/85 [animation-delay:240ms]">{lead}</p> : null}

@@ -69,13 +69,15 @@ export function Hero({ lang, c, sectionId, nextId }: SectionProps<typeof homeHer
       <div className="shell relative flex w-full flex-col justify-end pt-28 pb-8 sm:pb-10 lg:pb-12">
         <div className="max-w-[50rem]">
           <h1 id="hero-title" className="font-bold">
-            <span className="block animate-rise text-[clamp(1.05rem,1.7vw,1.25rem)] font-semibold text-white/85 [animation-delay:140ms]">
+            {/* No entrance animation on the LCP element itself — it must paint on first render,
+                not fade in from opacity:0 (which delays how LCP is measured). */}
+            <span className="block text-[clamp(1.05rem,1.7vw,1.25rem)] font-semibold text-white/85">
               {s.doctor} <span className="text-crimson-300">—</span> {s.specialty}
             </span>
-            <span className="mt-3 block animate-rise text-[clamp(2.3rem,5.1vw,4.4rem)] leading-[1.08] [animation-delay:220ms] rtl:leading-[1.38]">
+            <span className="mt-3 block text-[clamp(2.3rem,5.1vw,4.4rem)] leading-[1.08] rtl:leading-[1.38]">
               {c.headlineLead}
             </span>
-            <span className="block animate-rise pb-1 text-[clamp(2.3rem,5.1vw,4.4rem)] leading-[1.12] [animation-delay:320ms] rtl:leading-[1.42]">
+            <span className="block pb-1 text-[clamp(2.3rem,5.1vw,4.4rem)] leading-[1.12] rtl:leading-[1.42]">
               <span className="text-glow-gradient">{c.headlineAccent}</span>
             </span>
           </h1>

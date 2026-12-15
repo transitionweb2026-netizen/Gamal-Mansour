@@ -9,12 +9,13 @@
     "preview": "node scripts/serve-out.mjs",
     "lint": "eslint",
     "typecheck": "next typegen && tsc --noEmit",
-    "check": "npm run lint && npm run typecheck && npm run test:db && npm run cms:verify && npm run build",
+    "check": "npm run lint && npm run typecheck && npm run test:db && npm run cms:verify && npm run build && npm run verify:output",
     "cms:pull": "node scripts/cms-pull.mjs",
     "cms:seed-sql": "tsx scripts/cms-seed-sql.ts",
     "cms:inventory": "tsx scripts/cms-inventory.ts",
     "cms:verify": "tsx scripts/cms-verify.ts",
-    "test:db": "node scripts/test-cms-db.mjs"
+    "test:db": "node scripts/test-cms-db.mjs",
+    "verify:output": "tsx scripts/verify-output.ts"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.118.0",

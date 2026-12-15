@@ -52,6 +52,7 @@ export default async function LangLayout({ children, params }: LayoutProps<"/[la
   const contact = contactInfo();
   const sameAs = socialLinks().flatMap((x) => (x.url ? [x.url] : []));
   const logoUrl = mediaAbsoluteUrl(getSite().settings.logo);
+  const location = settingsFor(lang).locations.find((l) => l.address);
   const organization = {
     "@context": "https://schema.org",
     "@type": "MedicalOrganization",
@@ -63,6 +64,7 @@ export default async function LangLayout({ children, params }: LayoutProps<"/[la
     ...(contact.tel ? { telephone: getSite().settings.contact.phone } : {}),
     ...(contact.email ? { email: contact.email } : {}),
     ...(sameAs.length ? { sameAs } : {}),
+    ...(location ? { address: { "@type": "PostalAddress", streetAddress: location.address } } : {}),
   };
 
   return (

@@ -77,6 +77,12 @@ export const locationTemplate = {
 
 /**
  * Production origin used for canonical URLs, hreflang, Open Graph and the sitemap.
- * Set NEXT_PUBLIC_SITE_URL at build time. The fallback uses the reserved `.example` domain.
+ * Set NEXT_PUBLIC_SITE_URL at build time. On Vercel, the project's production domain is used when it
+ * is not set; elsewhere the fallback is the reserved `.example` domain.
  */
-export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://hybrid-hearts.example").replace(/\/+$/, "");
+const vercelProductionHost = process.env.NEXT_PUBLIC_VERCEL_PROJECT_PRODUCTION_URL || process.env.VERCEL_PROJECT_PRODUCTION_URL || "";
+export const SITE_URL = (
+  process.env.NEXT_PUBLIC_SITE_URL ||
+  (vercelProductionHost ? `https://${vercelProductionHost}` : "") ||
+  "https://hybrid-hearts.example"
+).replace(/\/+$/, "");

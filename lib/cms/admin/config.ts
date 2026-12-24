@@ -20,7 +20,10 @@ export const cmsConfig = {
   maxVideoMB: mb(process.env.NEXT_PUBLIC_CMS_MAX_VIDEO_MB, 50),
   /** Files larger than this use resumable (TUS) uploads. */
   resumableThresholdMB: 6,
-  siteUrl: (process.env.NEXT_PUBLIC_SITE_URL || "").replace(/\/+$/, ""),
+  siteUrl: (
+    process.env.NEXT_PUBLIC_SITE_URL ||
+    (process.env.NEXT_PUBLIC_VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.NEXT_PUBLIC_VERCEL_PROJECT_PRODUCTION_URL}` : "")
+  ).replace(/\/+$/, ""),
   keyKind: key.startsWith("sb_publishable_") ? "publishable" : key ? "anon (legacy JWT)" : "none",
 };
 

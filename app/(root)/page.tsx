@@ -18,9 +18,9 @@ export default function LanguageGateway() {
             {/* eslint-disable-next-line @next/next/no-img-element -- static export */}
             <img src={logo.src} width={logo.width} height={logo.height} alt={s.brand.en} className="h-14 w-auto" />
           </div>
-          <p className="mt-6 text-plum-100/85">
+          <h1 className="mt-6 font-[family-name:var(--font-sans)] text-base leading-[var(--leading-copy)] font-normal text-plum-100/85">
             {s.doctor.ar} · {s.doctor.en}
-          </p>
+          </h1>
           {/* Plain links on purpose: /ar/ and /en/ use a different root layout, so a full document load is required. */}
           <div className="mt-6 flex justify-center gap-3">
             {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- crosses root layouts */}

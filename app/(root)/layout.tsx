@@ -4,6 +4,8 @@ import { fontVariables } from "@/lib/fonts";
 import { languageAlternates } from "@/lib/seo";
 import { getSite } from "@/lib/content/store";
 import { SITE_URL } from "@/content/site";
+import { absoluteUrl } from "@/lib/content/access";
+import { localePath } from "@/lib/i18n";
 
 export function generateMetadata(): Metadata {
   const s = getSite().settings;
@@ -11,8 +13,8 @@ export function generateMetadata(): Metadata {
     metadataBase: new URL(SITE_URL),
     title: `${s.doctor.ar} | ${s.doctor.en} — ${s.brand.en}`,
     description: `${s.seo.defaultDescription.ar} | ${s.seo.defaultDescription.en}`,
-    alternates: { languages: languageAlternates("") },
-    robots: { index: false, follow: true },
+    // "/" only forwards to /ar/ (default) or /en/, so it points search engines at the Arabic home page.
+    alternates: { canonical: absoluteUrl(localePath("ar")), languages: languageAlternates("") },
   };
 }
 

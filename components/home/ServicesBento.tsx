@@ -1,12 +1,13 @@
-import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { ButtonLink } from "@/components/Button";
 import { Photo } from "@/components/Photo";
 import { SectionHeading } from "@/components/SectionHeading";
 import { IconTile, ServiceIcon } from "@/components/ServiceIcon";
 import type { SectionProps } from "@/components/sections/types";
-import type { homeServices } from "@/content/defaults";
-import { itemsFor } from "@/lib/content/access";
+import { ServiceCardLink, ServiceDialogProvider } from "@/components/ServiceDialog";
+import { ServiceDetail, ServiceMedia } from "@/components/sections/services";
+import type { homeServices, servicesList } from "@/content/defaults";
+import { globalFor, itemsFor, sectionFor } from "@/lib/content/access";
 import { resolveHref } from "@/lib/cms/links";
 import { localePath } from "@/lib/i18n";
 
@@ -16,7 +17,23 @@ export function ServicesBento({ lang, c, sectionId }: SectionProps<typeof homeSe
   if (!services.length) return null;
   const featured = services.find((s) => s.slug === c.featuredSlug) ?? services[0];
   const rest = services.filter((s) => s !== featured);
-  const serviceHref = (slug: string) => `${localePath(lang, "services")}#${slug}`;
+  const serviceHref = (slug: string) => localePath(lang, `services/${slug}`);
+  // Each card opens its service in a dialog with the service's own URL (components/ServiceDialog.tsx).
+  const listCopy = sectionFor<typeof servicesList>("services", "list", lang);
+  const articles = itemsFor("articles", lang);
+  const entries = services.map((s, i) => ({
+    slug: s.slug,
+    href: serviceHref(s.slug),
+    titleId: `service-dialog-${s.slug}-title`,
+    content: (
+      <>
+        <ServiceMedia service={s} reveal={false} aspect="aspect-[16/9]" sizes="(min-width: 640px) 46rem, 100vw" />
+        <div className="mt-8">
+          <ServiceDetail service={s} lang={lang} c={listCopy} articles={articles} index={i} reveal={false} titleId={`service-dialog-${s.slug}-title`} />
+        </div>
+      </>
+    ),
+  }));
 
   return (
     <section id={sectionId} aria-labelledby={`${sectionId}-title`} className="surface-blush section-y relative isolate overflow-hidden">
@@ -32,6 +49,7 @@ export function ServicesBento({ lang, c, sectionId }: SectionProps<typeof homeSe
           ) : null}
         </div>
 
+        <ServiceDialogProvider entries={entries} basePath={localePath(lang)} closeLabel={globalFor("ui", lang).close}>
         <ul className="mt-12 grid gap-4 md:grid-cols-2 lg:grid-cols-3 lg:gap-5">
           <li className="reveal md:col-span-2 lg:row-span-2">
             <article data-surface="dark" className="group relative isolate flex h-full min-h-[26rem] overflow-hidden rounded-[2.25rem] bg-plum-900 text-white shadow-lift">
@@ -45,9 +63,9 @@ export function ServicesBento({ lang, c, sectionId }: SectionProps<typeof homeSe
               <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[linear-gradient(135deg,rgb(220_0_56/0.35),transparent_45%)] mix-blend-screen" />
               <div className="mt-auto flex flex-col p-7 sm:p-10">
                 <h3 className="max-w-lg text-[clamp(1.6rem,3vw,2.4rem)] font-bold">
-                  <Link href={serviceHref(featured.slug)} className="after:absolute after:inset-0 focus-visible:outline-none">
+                  <ServiceCardLink slug={featured.slug} href={serviceHref(featured.slug)} className="after:absolute after:inset-0 focus-visible:outline-none">
                     {featured.title}
-                  </Link>
+                  </ServiceCardLink>
                 </h3>
                 <p className="mt-3 max-w-lg text-white/85">{featured.short}</p>
                 <span aria-hidden="true" className="mt-7 grid size-12 place-items-center rounded-full bg-white text-plum-800 transition-transform duration-500 group-hover:rotate-45 rtl:group-hover:-rotate-45">
@@ -69,9 +87,9 @@ export function ServicesBento({ lang, c, sectionId }: SectionProps<typeof homeSe
                   </span>
                 </div>
                 <h3 className="mt-6 text-[1.18rem] font-bold text-plum-800">
-                  <Link href={serviceHref(s.slug)} className="after:absolute after:inset-0 after:rounded-[2rem] focus-visible:outline-none">
+                  <ServiceCardLink slug={s.slug} href={serviceHref(s.slug)} className="after:absolute after:inset-0 after:rounded-[2rem] focus-visible:outline-none">
                     {s.title}
-                  </Link>
+                  </ServiceCardLink>
                 </h3>
                 <p className="mt-2.5 line-clamp-3 text-[0.97rem] text-ink-700">{s.short}</p>
                 <span aria-hidden="true" className="mt-auto inline-flex pt-5 text-crimson-600">
@@ -81,6 +99,7 @@ export function ServicesBento({ lang, c, sectionId }: SectionProps<typeof homeSe
             </li>
           ))}
         </ul>
+        </ServiceDialogProvider>
       </div>
     </section>
   );

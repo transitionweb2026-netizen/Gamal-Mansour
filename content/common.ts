@@ -55,6 +55,7 @@ const globalAr = {
     breadcrumbHome: "الرئيسية",
     breadcrumbLabel: "مسار التنقل",
     reviewVerified: "رأي موثّق بموافقة المريض",
+    close: "إغلاق",
   },
   notFound: {
     title: "الصفحة غير موجودة",
@@ -105,6 +106,7 @@ export const globalText: L10n<typeof globalAr> = {
       breadcrumbHome: "Home",
       breadcrumbLabel: "Breadcrumb",
       reviewVerified: "Verified review, shared with the patient's consent",
+      close: "Close",
     },
     notFound: {
       title: "Page not found",

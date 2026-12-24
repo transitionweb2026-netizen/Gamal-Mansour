@@ -113,6 +113,20 @@ export function articleMetadata(slug: string, lang: Locale): Metadata {
   });
 }
 
+/** Metadata for a service page: the service's title, summary and photo. */
+export function serviceMetadata(slug: string, lang: Locale): Metadata {
+  const item = getSite().collections.services.find((x) => x.slug === slug && x.visible);
+  if (!item) return {};
+  const s = localize(item.content, lang);
+  return buildMetadata({
+    lang,
+    path: `services/${slug}`,
+    title: s.title,
+    description: s.short,
+    image: mediaAbsoluteUrl(s.image),
+  });
+}
+
 export function isNoindex(id: PageId): boolean {
   return Boolean(getSite().pages[id]?.seo.noindex);
 }

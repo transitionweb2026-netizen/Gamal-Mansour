@@ -31,12 +31,20 @@ for (const lang of locales) {
     const file = path.join(outDir, lang, ...(p.route ? p.route.split("/") : []), "index.html");
     pages.push({ file, url: `${SITE_URL}${localePath(lang, p.route)}` });
   }
+  for (const sv of site.collections.services) {
+    if (!sv.visible) continue;
+    const file = path.join(outDir, lang, "services", sv.slug, "index.html");
+    pages.push({ file, url: `${SITE_URL}${localePath(lang, `services/${sv.slug}`)}` });
+  }
   for (const a of site.collections.articles) {
     if (!a.visible) continue;
     const file = path.join(outDir, lang, "articles", a.slug, "index.html");
     pages.push({ file, url: `${SITE_URL}${localePath(lang, `articles/${a.slug}`)}` });
   }
 }
+
+// The "/" language gateway canonicalises to the default-language home page.
+pages.push({ file: path.join(outDir, "index.html"), url: `${SITE_URL}${localePath("ar")}` });
 
 const problems: string[] = [];
 let checked = 0;
@@ -61,7 +69,7 @@ for (const { file, url } of pages) {
 
   // 2. Every JSON-LD block is valid JSON.
   const ldBlocks = [...html.matchAll(/<script\b[^>]*\btype=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)];
-  if (!ldBlocks.length) problems.push(`${rel}: no JSON-LD block found`);
+  if (!ldBlocks.length && rel !== "index.html") problems.push(`${rel}: no JSON-LD block found`);
   ldBlocks.forEach((m, i) => {
     try {
       JSON.parse(m[1]);

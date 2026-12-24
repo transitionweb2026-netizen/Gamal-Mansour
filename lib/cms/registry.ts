@@ -218,7 +218,7 @@ export type CollectionDef = {
 };
 
 export const collectionRegistry: Record<CollectionKey, CollectionDef> = {
-  services: { key: "services", label: "Services", singular: "Service", table: "cms_services", description: "Service areas shown on the home page and the Services page.", template: D.serviceTemplate, slugged: true, slugLabel: "Anchor id (used in /services#id)", appearsIn: ["Home › Services overview", "Services page"] },
+  services: { key: "services", label: "Services", singular: "Service", table: "cms_services", description: "Service areas shown on the home page and the Services page. Each published service also gets its own page in both languages.", template: D.serviceTemplate, slugged: true, slugLabel: "URL slug (/services/slug and /services#slug)", appearsIn: ["Home › Services overview", "Services page", "Service pages"] },
   articles: { key: "articles", label: "Articles", singular: "Article", table: "cms_articles", description: "Heart Library articles. Each published article gets its own page in both languages.", template: D.articleTemplate, slugged: true, slugLabel: "URL slug (/articles/slug)", appearsIn: ["Home › Heart Library preview", "Heart Library", "Article pages"] },
   videos: { key: "videos", label: "Videos", singular: "Video", table: "cms_videos", description: "Educational videos (YouTube, uploaded file or external URL).", template: D.videoTemplate, slugged: false, slugLabel: "", appearsIn: ["Videos page"] },
   reviews: { key: "reviews", label: "Patient reviews", singular: "Review", table: "cms_reviews", description: "Genuine patient reviews published with written consent.", template: D.reviewTemplate, slugged: false, slugLabel: "", appearsIn: ["Home › Patient reviews", "Reviews & FAQ page"] },

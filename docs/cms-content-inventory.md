@@ -14,10 +14,10 @@ Coverage is enforced by `npm run cms:verify` (part of `npm run check`): every va
 | Collections | 5 (6 services, 6 articles, 0 videos, 0 reviews, 9 faqs) |
 | Editable fields — page sections | 208 |
 | Editable fields — page SEO | 49 |
-| Editable fields — shared sections | 43 |
+| Editable fields — shared sections | 44 |
 | Editable fields — site settings | 24 |
 | Editable fields — per collection item | 43 (× 21 items) |
-| Bilingual (Arabic + English) fields | 282 |
+| Bilingual (Arabic + English) fields | 283 |
 | Image / video fields | 28 |
 | Link / button destination fields | 21 |
 
@@ -58,7 +58,7 @@ Full-width cover photo, headline, buttons and the social/phone panel.
 
 | Field | Label | Type | Current value (EN / shared) | Current value (AR) |
 | --- | --- | --- | --- | --- |
-| `headlineLead` | Headline — first line | text · AR/EN | Precision in surgery. | دقّة في الجراحة، |
+| `headlineLead` | Headline — first line | text · AR/EN | . | دقّة في الجراحة، |
 | `headlineAccent` | Headline — highlighted line | text · AR/EN | Reassurance at every step. | وطمأنينة في كل خطوة |
 | `lead` | Introduction | textarea · AR/EN | From your first consultation through recovery, every option is explai… | نرافقك من الاستشارة الأولى حتى التعافي، بشرح واضح لكل خيار وخطة مصمّم… |
 | `primary` | Primary button label | text · AR/EN | Book a consultation | احجز استشارتك |
@@ -780,6 +780,7 @@ Small labels used across the site (breadcrumbs, reading time, review badge). Use
 | `breadcrumbHome` | Breadcrumb home | text · AR/EN | Home | الرئيسية |
 | `breadcrumbLabel` | Breadcrumb label | text · AR/EN | Breadcrumb | مسار التنقل |
 | `reviewVerified` | Review verified | text · AR/EN | Verified review, shared with the patient's consent | رأي موثّق بموافقة المريض |
+| `close` | Close | text · AR/EN | Close | إغلاق |
 
 ### 404 page
 
@@ -835,7 +836,7 @@ Dashboard: `/admin/settings/`.
 
 ### Services
 
-Service areas shown on the home page and the Services page. Shown on: Home › Services overview, Services page. Database table: `cms_services`. Dashboard: `/admin/collection/?type=services`.
+Service areas shown on the home page and the Services page. Each published service also gets its own page in both languages. Shown on: Home › Services overview, Services page, Service pages. Database table: `cms_services`. Dashboard: `/admin/collection/?type=services`.
 
 | # | Slug | Title / question (EN) | Visible |
 | --- | --- | --- | --- |

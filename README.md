@@ -39,7 +39,10 @@ contact Google.
    $env:NEXT_PUBLIC_SITE_URL="https://www.your-domain.com"; npm run build
    ```
 
-   Without it, URLs fall back to the placeholder `https://hybrid-hearts.example`.
+   Without it, Vercel builds use the project's production domain (`VERCEL_PROJECT_PRODUCTION_URL`) and
+   other builds fall back to the placeholder `https://hybrid-hearts.example`. The live site sets
+   `NEXT_PUBLIC_SITE_URL=https://gamalmansour.vercel.app` in the Vercel project; update it when a custom
+   domain is connected.
 
 2. **Upload the *contents* of `./out`** to the web root of your host (cPanel `public_html`, Netlify,
    Cloudflare Pages, GitHub Pages, S3 + CloudFront, Nginx, Apache …).
@@ -68,7 +71,7 @@ the dashboard (`/admin`).
 
 | Item | Dashboard | Current behaviour |
 | --- | --- | --- |
-| Production domain | `NEXT_PUBLIC_SITE_URL` (build env) | Falls back to `https://hybrid-hearts.example` |
+| Production domain | `NEXT_PUBLIC_SITE_URL` (build env) | Vercel production domain on Vercel, else `https://hybrid-hearts.example` |
 | Phone number | Contact & social | Shows `+20 1•• ••• ••••` with "booking number coming soon"; no `tel:` link |
 | WhatsApp number | Contact & social | Hidden; the WhatsApp message composer is disabled with a note |
 | Email | Contact & social | Hidden |
@@ -142,7 +145,12 @@ published and the source of the initial import. Edit them only to change those d
   intrinsic dimensions and blur placeholders to prevent layout shift; below-the-fold images lazy-load.
 - **SEO:** per-page titles/descriptions, canonical + hreflang (`ar`, `en`, `x-default`), Open Graph/Twitter
   cards (`public/og/og-default.jpg`), `sitemap.xml`, `robots.txt`, JSON-LD (`MedicalOrganization`,
-  `BreadcrumbList`, `Article`) containing verified facts only.
+  `BreadcrumbList`, `Article`, `Service`) containing verified facts only.
+- **Service pages:** every published service has its own page (`/ar/services/<slug>/`). Service cards on the
+  home page open the same content in a dialog and switch the address bar to that page's URL
+  (`components/ServiceDialog.tsx`); Back/Escape close it, and loading the URL shows the full page.
+- **Security headers** (CSP, `X-Frame-Options`, `nosniff`, `Referrer-Policy`, `Permissions-Policy`) are set in
+  `vercel.json`, because `next.config` headers do not apply to a static export.
 - **Accessibility:** semantic landmarks and heading order, skip link, visible focus rings, `aria-current`
   navigation, native `<dialog>` mobile menu (focus moves in, Escape closes, focus returns, scroll locked),
   labelled social icons, keyboard-operable accordion and topic filter, WCAG-AA text contrast.
